@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DLR Art Consulting — EURL — Pappers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'Nunito Sans',sans-serif;font-size:14px;color:#212529;background:#f7f8fc;line-height:1.5}
+  a{color:#1e56c8;text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  /* Header */
+  header{background:#fff;border-bottom:2px solid #1e56c8;padding:0 24px;height:56px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:100;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+  .logo{font-size:22px;font-weight:800;color:#1e56c8;letter-spacing:-1px}
+  .logo span{color:#f04e23}
+  .header-search{display:flex;background:#f0f2f7;border:1px solid #dee2ea;border-radius:6px;overflow:hidden;width:380px;margin-left:auto}
+  .header-search input{border:none;background:transparent;padding:8px 12px;flex:1;font-size:13px;outline:none;color:#212529}
+  .header-search button{background:#1e56c8;border:none;padding:0 16px;color:#fff;cursor:pointer;font-weight:600;font-size:13px}
+  .header-nav{display:flex;gap:20px;font-size:13px;font-weight:600;color:#444}
+  .header-nav a{color:#444}
+
+  /* Breadcrumb */
+  .breadcrumb{max-width:1100px;margin:16px auto 0;padding:0 24px;font-size:12px;color:#6c757d}
+  .breadcrumb a{color:#1e56c8}
+  .breadcrumb span{margin:0 4px}
+
+  /* Main */
+  .main{max-width:1100px;margin:12px auto 40px;padding:0 24px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px}
+
+  /* Company header */
+  .company-header{background:#fff;border-radius:10px;padding:24px;border:1px solid #e5e8ef;grid-column:1/-1}
+  .company-top{display:flex;gap:20px;align-items:flex-start}
+  .company-logo{width:72px;height:72px;background:#eef1fb;border-radius:10px;border:1px solid #dde2f0;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800;color:#1e56c8;flex-shrink:0}
+  .company-name{font-size:26px;font-weight:800;color:#1a1e2c}
+  .company-form{display:inline-block;background:#eef1fb;color:#1e56c8;border-radius:4px;padding:2px 8px;font-size:12px;font-weight:700;margin-left:8px;vertical-align:middle}
+  .company-sub{color:#6c757d;font-size:14px;margin-top:4px}
+  .company-status{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700}
+  .dot-active{width:8px;height:8px;background:#28a745;border-radius:50%;display:inline-block}
+  .dot-inactive{width:8px;height:8px;background:#dc3545;border-radius:50%;display:inline-block}
+  .company-actions{margin-left:auto;display:flex;gap:8px;flex-shrink:0}
+  .btn{border-radius:6px;padding:8px 16px;font-size:13px;font-weight:700;cursor:pointer;border:none}
+  .btn-primary{background:#1e56c8;color:#fff}
+  .btn-outline{background:#fff;color:#1e56c8;border:1.5px solid #1e56c8}
+
+  /* Pill tags */
+  .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .tag{background:#f0f2f7;color:#495057;border-radius:20px;padding:3px 12px;font-size:12px;font-weight:600}
+
+  /* Card */
+  .card{background:#fff;border-radius:10px;border:1px solid #e5e8ef;padding:20px;margin-bottom:16px}
+  .card-title{font-size:15px;font-weight:800;color:#1a1e2c;margin-bottom:16px;padding-bottom:8px;border-bottom:2px solid #f0f2f7;display:flex;justify-content:space-between;align-items:center}
+  .card-title .badge{background:#f04e23;color:#fff;border-radius:4px;padding:2px 8px;font-size:11px}
+
+  /* Data grid */
+  .data-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .data-item label{font-size:11px;font-weight:700;color:#adb5bd;text-transform:uppercase;letter-spacing:.5px;display:block;margin-bottom:3px}
+  .data-item .val{font-size:14px;color:#212529;font-weight:600}
+  .data-item .val.red{color:#dc3545}
+  .data-item .val.orange{color:#fd7e14}
+  .data-item .val.green{color:#28a745}
+
+  /* Financial table */
+  .fin-table{width:100%;border-collapse:collapse;font-size:13px}
+  .fin-table thead tr{background:#f0f2f7}
+  .fin-table th{padding:8px 12px;text-align:left;font-weight:700;font-size:12px;color:#6c757d;text-transform:uppercase;letter-spacing:.4px}
+  .fin-table td{padding:9px 12px;border-bottom:1px solid #f0f2f7;vertical-align:middle}
+  .fin-table tr:last-child td{border-bottom:none}
+  .fin-table tr:hover td{background:#f8f9fc}
+  .fin-yr{font-weight:700;color:#1a1e2c}
+  .fin-ca{font-weight:700}
+  .fin-ca.low{color:#dc3545}
+  .fin-ca.mid{color:#fd7e14}
+  .alert-icon{display:inline-flex;align-items:center;gap:4px;background:#fff3cd;color:#856404;border:1px solid #ffc107;border-radius:4px;padding:2px 8px;font-size:11px;font-weight:700}
+
+  /* Dirigeants */
+  .person-row{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid #f0f2f7}
+  .person-row:last-child{border-bottom:none}
+  .person-avatar{width:40px;height:40px;background:#eef1fb;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#1e56c8;font-size:14px;flex-shrink:0}
+  .person-name{font-weight:700;font-size:14px}
+  .person-role{font-size:12px;color:#6c757d}
+  .person-since{font-size:11px;color:#adb5bd;margin-top:2px}
+
+  /* Alert box */
+  .alert-box{background:#fff8e1;border:1px solid #ffc107;border-radius:8px;padding:12px 16px;display:flex;gap:12px;align-items:flex-start;margin-bottom:16px}
+  .alert-box .icon{font-size:20px;flex-shrink:0;margin-top:2px}
+  .alert-box .text{font-size:13px;color:#664d03}
+  .alert-box .text strong{color:#1a1e2c}
+
+  /* Sidebar */
+  .sidebar .card{padding:16px}
+  .siren-box{background:#f0f2f7;border-radius:6px;padding:10px 12px;font-family:monospace;font-size:16px;font-weight:700;color:#1a1e2c;letter-spacing:2px;text-align:center;margin-bottom:8px}
+  .sidebar-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #f0f2f7;font-size:13px}
+  .sidebar-row:last-child{border-bottom:none}
+  .sidebar-row .key{color:#6c757d;font-weight:600}
+  .sidebar-row .value{font-weight:700;color:#1a1e2c;text-align:right}
+
+  /* Footer */
+  footer{background:#1a1e2c;color:#adb5bd;text-align:center;padding:16px;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">papper<span>s</span></div>
+  <nav class="header-nav" style="margin-left:32px">
+    <a href="#">Entreprises</a>
+    <a href="#">Dirigeants</a>
+    <a href="#">Associations</a>
+    <a href="#">Actualités légales</a>
+  </nav>
+  <div class="header-search">
+    <input type="text" value="DLR Art Consulting">
+    <button>Rechercher</button>
+  </div>
+</header>
+
+<div class="breadcrumb">
+  <a href="#">Accueil</a> <span>›</span>
+  <a href="#">Entreprises</a> <span>›</span>
+  <a href="#">Paris (75)</a> <span>›</span>
+  <a href="#">Commerce de détail d'objets d'art</a> <span>›</span>
+  <strong>DLR Art Consulting</strong>
+</div>
+
+<div class="main">
+  <!-- Company header full width -->
+  <div class="company-header">
+    <div class="company-top">
+      <div class="company-logo">DLR</div>
+      <div style="flex:1">
+        <div>
+          <span class="company-name">DLR Art Consulting</span>
+          <span class="company-form">EURL</span>
+        </div>
+        <div class="company-sub">Conseil et expertise en tableaux anciens — Peinture de la Renaissance</div>
+        <div style="display:flex;gap:16px;margin-top:8px;font-size:13px;color:#6c757d">
+          <span>📍 12 rue de l'Université, 75007 Paris</span>
+          <span>📅 Immatriculée le 14 mars 2016</span>
+          <span class="company-status"><span class="dot-active"></span> Entreprise active</span>
+        </div>
+        <div class="tags">
+          <span class="tag">Expertise art</span>
+          <span class="tag">Tableaux anciens</span>
+          <span class="tag">Renaissance italienne</span>
+          <span class="tag">Conseil privé</span>
+          <span class="tag">NAF 4778B</span>
+        </div>
+      </div>
+      <div class="company-actions">
+        <button class="btn btn-outline">📋 Statuts</button>
+        <button class="btn btn-primary">📥 Rapport complet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Left column -->
+  <div>
+    <!-- Alert anomalie financière -->
+    <div class="alert-box">
+      <div class="icon">⚠️</div>
+      <div class="text">
+        <strong>Anomalie financière détectée</strong><br>
+        Le chiffre d'affaires déclaré est anormalement faible au regard du secteur d'activité (conseil et expertise haut de gamme) et de l'adresse du siège social (7<sup>e</sup> arrondissement de Paris). Cette situation peut indiquer une activité principalement exercée hors facturation officielle.
+      </div>
+    </div>
+
+    <!-- Infos générales -->
+    <div class="card">
+      <div class="card-title">Informations générales</div>
+      <div class="data-grid">
+        <div class="data-item"><label>Dénomination sociale</label><div class="val">DLR Art Consulting</div></div>
+        <div class="data-item"><label>Forme juridique</label><div class="val">EURL (Entreprise Unipersonnelle à Responsabilité Limitée)</div></div>
+        <div class="data-item"><label>SIREN</label><div class="val">831 574 209</div></div>
+        <div class="data-item"><label>SIRET (siège)</label><div class="val">831 574 209 00012</div></div>
+        <div class="data-item"><label>Code NAF / APE</label><div class="val">4778B — Commerce de détail d'objets d'art</div></div>
+        <div class="data-item"><label>TVA intracommunautaire</label><div class="val">FR 45 831574209</div></div>
+        <div class="data-item"><label>Greffe</label><div class="val">Tribunal de commerce de Paris</div></div>
+        <div class="data-item"><label>Date d'immatriculation</label><div class="val">14 mars 2016</div></div>
+        <div class="data-item"><label>Capital social</label><div class="val">10 000 €</div></div>
+        <div class="data-item"><label>Siège social</label><div class="val">12 rue de l'Université<br>75007 Paris</div></div>
+      </div>
+    </div>
+
+    <!-- Finances -->
+    <div class="card">
+      <div class="card-title">
+        Données financières
+        <span class="badge">⚠ Incohérence</span>
+      </div>
+
+      <table class="fin-table">
+        <thead>
+          <tr>
+            <th>Exercice</th>
+            <th>Chiffre d'affaires</th>
+            <th>Résultat net</th>
+            <th>Effectif déclaré</th>
+            <th>Observations</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="fin-yr">2024</td>
+            <td class="fin-ca low">12 400 €</td>
+            <td style="color:#dc3545;font-weight:600">− 2 100 €</td>
+            <td>0 salarié</td>
+            <td><span class="alert-icon">⚠ Faible</span></td>
+          </tr>
+          <tr>
+            <td class="fin-yr">2023</td>
+            <td class="fin-ca low">9 800 €</td>
+            <td style="color:#fd7e14;font-weight:600">+ 300 €</td>
+            <td>0 salarié</td>
+            <td><span class="alert-icon">⚠ Faible</span></td>
+          </tr>
+          <tr>
+            <td class="fin-yr">2022</td>
+            <td class="fin-ca low">14 200 €</td>
+            <td style="color:#28a745;font-weight:600">+ 1 600 €</td>
+            <td>0 salarié</td>
+            <td><span class="alert-icon">⚠ Faible</span></td>
+          </tr>
+          <tr>
+            <td class="fin-yr">2021</td>
+            <td class="fin-ca low">7 500 €</td>
+            <td style="color:#dc3545;font-weight:600">− 900 €</td>
+            <td>0 salarié</td>
+            <td><span class="alert-icon">⚠ Faible</span></td>
+          </tr>
+          <tr>
+            <td class="fin-yr">2020</td>
+            <td class="fin-ca low">6 200 €</td>
+            <td style="color:#dc3545;font-weight:600">− 1 200 €</td>
+            <td>0 salarié</td>
+            <td><span class="alert-icon">⚠ COVID</span></td>
+          </tr>
+          <tr>
+            <td class="fin-yr">2019</td>
+            <td class="fin-ca mid">21 000 €</td>
+            <td style="color:#28a745;font-weight:600">+ 4 300 €</td>
+            <td>0 salarié</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td class="fin-yr">2018</td>
+            <td class="fin-ca mid">18 500 €</td>
+            <td style="color:#28a745;font-weight:600">+ 2 900 €</td>
+            <td>0 salarié</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td class="fin-yr">2017</td>
+            <td class="fin-ca mid">15 800 €</td>
+            <td style="color:#28a745;font-weight:600">+ 1 400 €</td>
+            <td>0 salarié</td>
+            <td>—</td>
+          </tr>
+          <tr>
+            <td class="fin-yr">2016 <span style="font-size:11px;color:#adb5bd">(partiel)</span></td>
+            <td class="fin-ca mid">8 200 €</td>
+            <td style="color:#28a745;font-weight:600">+ 600 €</td>
+            <td>0 salarié</td>
+            <td>—</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="background:#fff3cd;border-radius:6px;padding:12px;margin-top:16px;font-size:13px;color:#664d03;border-left:4px solid #ffc107">
+        <strong>Analyse Pappers :</strong> Le chiffre d'affaires cumulé depuis la création de la société (2016–2024) s'élève à environ <strong>113 600 €</strong> pour un total de 9 exercices, soit une moyenne annuelle de <strong>12 600 € déclarés</strong>. Cette donnée est particulièrement atypique pour une activité de conseil spécialisé dans les tableaux de maîtres, un secteur où les transactions unitaires peuvent représenter plusieurs millions d'euros. L'absence de salariés déclarés et la structure d'EURL suggèrent une activité de prestation intellectuelle à titre individuel, dont une part non négligeable pourrait être réalisée hors du périmètre de facturation légale de la société.
+      </div>
+    </div>
+
+    <!-- Activité -->
+    <div class="card">
+      <div class="card-title">Objet social</div>
+      <div style="font-size:14px;color:#495057;line-height:1.7;padding:4px 0">
+        <em>Tel que mentionné dans les statuts déposés au Greffe du Tribunal de Commerce de Paris (mars 2016) :</em><br><br>
+        « Conseil et expertise en œuvres d'art, principalement dans les domaines de la peinture ancienne (XV<sup>e</sup>–XVIII<sup>e</sup> siècles) et de la sculpture. Authentification, estimation, constitution et gestion de collections privées. Intermédiation lors d'acquisitions ou cessions d'œuvres d'art pour compte de tiers. Rédaction de rapports d'expertise destinés à des fins privées, successorales, assurantielles ou judiciaires. Et, plus généralement, toutes activités accessoires ou connexes à l'objet principal. »
+      </div>
+    </div>
+  </div>
+
+  <!-- Right sidebar -->
+  <div class="sidebar">
+    <div class="card">
+      <div class="card-title" style="font-size:14px">Identifiants légaux</div>
+      <div class="siren-box">831 574 209</div>
+      <div style="font-size:11px;color:#adb5bd;text-align:center;margin-bottom:12px">Numéro SIREN</div>
+      <div class="sidebar-row"><span class="key">SIRET (siège)</span><span class="value">831 574 209 00012</span></div>
+      <div class="sidebar-row"><span class="key">TVA intra.</span><span class="value">FR 45 831574209</span></div>
+      <div class="sidebar-row"><span class="key">RCS</span><span class="value">Paris B 831 574 209</span></div>
+      <div class="sidebar-row"><span class="key">Greffe</span><span class="value">Paris</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="font-size:14px">Dirigeant(s)</div>
+      <div class="person-row">
+        <div class="person-avatar">ER</div>
+        <div>
+          <div class="person-name">Étienne de La Rivière</div>
+          <div class="person-role">Gérant — Associé unique</div>
+          <div class="person-since">En fonction depuis le 14 mars 2016</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="font-size:14px">Données clés (2024)</div>
+      <div class="sidebar-row"><span class="key">Chiffre d'affaires</span><span class="value" style="color:#dc3545">12 400 €</span></div>
+      <div class="sidebar-row"><span class="key">Résultat net</span><span class="value" style="color:#dc3545">− 2 100 €</span></div>
+      <div class="sidebar-row"><span class="key">Effectif</span><span class="value">0 salarié</span></div>
+      <div class="sidebar-row"><span class="key">Capital social</span><span class="value">10 000 €</span></div>
+      <div class="sidebar-row"><span class="key">Statut</span><span class="value" style="color:#28a745">● Active</span></div>
+    </div>
+
+    <div class="card" style="background:#fff8e1;border-color:#ffc107">
+      <div style="font-size:13px;color:#664d03">
+        <strong>🔍 Signalement automatique</strong><br><br>
+        Cette société fait l'objet d'une alerte de cohérence financière générée par l'outil d'analyse Pappers Pro. Le ratio entre le train de vie apparent du dirigeant (domicile professionnel au 7<sup>e</sup> arr., secteur d'activité haut de gamme) et les revenus déclarés est statistiquement anormal.<br><br>
+        <a href="#" style="color:#1e56c8;font-weight:700">Consulter le rapport détaillé →</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title" style="font-size:14px">Secteur NAF 4778B</div>
+      <div style="font-size:13px;color:#6c757d;padding:4px 0;line-height:1.6">
+        <strong>Médiane CA sectorielle (Paris) :</strong><br>
+        <span style="font-size:16px;font-weight:700;color:#1a1e2c">186 000 €</span><br>
+        <span style="color:#dc3545;font-weight:600;font-size:12px">▼ DLR Art Consulting : −93 % sous la médiane</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  © 2025 Pappers — Données issues du Registre National des Entreprises (RNE), INPI, Greffe du Tribunal de Commerce de Paris. Mise à jour : 15 janvier 2025.
+</footer>
+
+</body>
+</html>
